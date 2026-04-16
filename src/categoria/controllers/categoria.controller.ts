@@ -1,10 +1,10 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post, Put } from "@nestjs/common";
 import { Categoria } from "../entities/categoria.entity";
-import { categoriaService } from "../services/categoria.service";
+import { CategoriaService } from "../services/categoria.service";
 
 @Controller('/categorias')
 export class categoriaController {
-    constructor(private readonly categoriaService: categoriaService) {}
+    constructor(private readonly categoriaService: CategoriaService) {}
 
     @Get()
     @HttpCode(HttpStatus.OK)

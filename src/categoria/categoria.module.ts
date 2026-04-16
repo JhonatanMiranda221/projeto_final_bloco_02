@@ -2,12 +2,12 @@ import { Module } from "@nestjs/common";
 import  { TypeOrmModule } from "@nestjs/typeorm";
 import { Categoria } from "./entities/categoria.entity";
 import { categoriaController } from "./controllers/categoria.controller";
-import { categoriaService } from "./services/categoria.service";
+import { CategoriaService } from "./services/categoria.service";
 
 @Module({
     imports: [TypeOrmModule.forFeature([Categoria])],
-    providers: [categoriaService],
+    providers: [CategoriaService],
     controllers: [categoriaController],
-    exports: []
+    exports: [CategoriaService]
 })
 export class CategoriaModule {}
